@@ -32,12 +32,16 @@ if(MSH_ENABLE_HISTORY)
     microsh_require_range(MSH_HISTORY_DEPTH 1 255)
 endif()
 
+if(NOT DEFINED CMAKE_C_STANDARD)
+    set(CMAKE_C_STANDARD 99)
+endif()
+
 add_library(microsh src/msh.c)
 add_library(microsh::microsh ALIAS microsh)
 
 target_compile_features(microsh PUBLIC c_std_99)
 set_target_properties(microsh PROPERTIES
-    C_STANDARD 99
+    C_STANDARD ${CMAKE_C_STANDARD}
     C_STANDARD_REQUIRED YES
     C_EXTENSIONS NO
 )
